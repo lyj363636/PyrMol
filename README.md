@@ -2,12 +2,14 @@
 ## Introduction
 
 <p align="justify">
-PryMol is a novel heterogeneous pyramid framework for molecular property prediction, which contains five modules: A. Heterogeneous Pyramid; B. HeterGraph Update; C. Knowledge Fusion; D. Hierarchical Contrast; E.Property Prediction. For a molecular, firstly, the heterogeneous pyramid molecular graph is formalized for Atom-level, Sub-leve, and Mol-level in A module. Then, heterogeneous node updates are performed in B module. Thirly, enhancement and fusion of substructure graphs guided by multi-source knowledge and generate Fuse-embedding in C module, and unifying the embedding dimension of Atom-embedding and Mol-embedding. Fourthly, hierarchical contrastive learning is performed among them in D module. Finally, the features from the three levels are concatenated and fed into the downstream task E. module to predict molecular properties. 
+Expert pharmaceutical chemists interpret molecular structures through a hierarchical process, from local functional moieties and spatial pharmacophores to macroscopic pharmacological and physicochemical profiles. However, conventional graph neural networks often treat molecules as single-scale atomic graphs, overlooking such high-level chemical intuition. To bridge this gap, we propose PyrMol, a knowledge-structured pyramid representation learning framework. PyrMol constructs heterogeneous hierarchical graphs to orchestrate information flow across atomic, subgraph, and molecular levels. At the subgraph level, it integrates three complementary expert views: functional groups, pharmacophores, and retrosynthetic fragments. To harmonize explicit domain priors with implicit computational semantics, we introduce an adaptive Multi-source Knowledge Enhancement and Fusion module that balances complementarity and redundancy among knowledge sources. A hierarchical contrastive learning strategy further promotes cross-scale semantic consistency. Experiments on ten benchmark datasets show that PyrMol outperforms 14 classical and state-of-the-art baselines. Its plug-and-play pyramid graph also improves existing GNN architectures. Overall, PyrMol provides a data-knowledge dual-driven framework for molecular property prediction and AI-aided drug discovery.
+  
+As shown in Figure, PyrMol consists of three core components. First, we construct a Heterogeneous Pyramid Molecular Graph (A) to represent each molecule at atomic, subgraph, and molecular levels. Second, a knowledge-guided heterogeneous message passing neural network with an adaptive fusion module (B) updates multi-scale representations. This module integrates multi-source knowledge into a unified subgraph-fused embedding whose dimension is aligned with atom- and molecule-level embeddings for cross-scale interactions. Third, a hierarchical contrastive learning strategy (C) regularizes and aligns representations across the three levels. The aligned features are then concatenated and fed into a fully connected network for downstream prediction.
 </p>
 
 
 <div align=center>
-<img src="./PyrMol3.jpg" alt="TOC" align=center />
+<img src="./PyrMol3.pdf" alt="TOC" align=center />
 </div>
 
 ## Preparation

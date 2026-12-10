@@ -99,7 +99,7 @@ class PyramidMPNN_MultiSub(nn.Module):
         return node_features
 # enhance_sub by common feature
 class CommonFeatureExtractor(nn.Module):
-    def __init__(self, hidden_size, similarity_threshold=0.6): # default = 0.6
+    def __init__(self, hidden_size, similarity_threshold=0.3):
         super(CommonFeatureExtractor, self).__init__()
         self.hidden_size = hidden_size
         self.similarity_threshold = similarity_threshold
@@ -342,7 +342,7 @@ class Version3_MultiSub_Contrastive(nn.Module):
         out = self.out(embed_m)
         return out
 
-    def compute_contrastive_loss2(self, temperature=0.2): # default 0.1
+    def compute_contrastive_loss2(self, temperature=0.2):
         """Calculating Comparative Learning Losses"""
         if not hasattr(self, 'contrastive_data2'):
             return torch.tensor(0.0, device=self.device)

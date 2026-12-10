@@ -64,7 +64,7 @@ model_dict = {
     "Version3_MultiSub_Contrastive": Version3_MultiSub_Contrastive
 }
 
-def train_sesstion(config,model_name,contrastive_weight = False,seeds=[0,1,2,3,4,100,101,102,103,104,200,201,202,203,204,300,301,302,303,304,400,401,402,403,404]):
+def train_sesstion(config,model_name,contrastive_weight = 0.2,seeds=[0,1,2,3,4,100,101,102,103,104,200,201,202,203,204,300,301,302,303,304,400,401,402,403,404]):
     # epochs = 1
     epochs = 300
     device = "cuda:0" if torch.cuda.is_available() else 'cpu'
@@ -245,10 +245,10 @@ if __name__=='__main__':
     config_path = f'./dataset_configs.json'
     configs = json.load(open(config_path, 'r'))
 
-    # for dataset_name in [ "bace", "bbbp","freesolv", "lipophilicity", "esol","toxcast", "clintox", "sider", "tox21"]:
+    # for dataset_name in [ "bace", "bbbp","freesolv", "lipophilicity", "esol","toxcast", "clintox", "sider", "tox21","hiv"]:
     for dataset_name in ["bace"]:
         print(f"""Train on {dataset_name}""")
         config = configs[dataset_name]
-        config['contrastive_weight'] = 0.1 # 是否使用对比学习，设置为0，则为不使用
+        config['contrastive_weight'] = 0.2 # 是否使用对比学习，设置为0，则为不使用
         print(config)
         train_sesstion(config, model_name, contrastive_weight=config['contrastive_weight'], seeds=[0,1,2,3,4,100,101,102,103,104,200,201,202,203,204,300,301,302,303,304,400,401,402,403,404])

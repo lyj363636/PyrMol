@@ -39,7 +39,7 @@ def get_func(fn_name):
     fn_name = fn_name.lower()
     return func_dict[fn_name]
 
-def scaffold_split(mol_list, frac=None, balanced=False, include_chirality=False, ramdom_state=0):
+def scaffold_split(mol_list, frac=None, balanced=True, include_chirality=False, ramdom_state=0):
     if frac is None:
         frac = [0.8, 0.1, 0.1]
     assert sum(frac) == 1

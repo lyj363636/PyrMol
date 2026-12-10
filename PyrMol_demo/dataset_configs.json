@@ -19,9 +19,9 @@
 		"pharm_dim": 194,
 		"reac_dim": 34,
 		"hid_dim": 300,
-		"similarity_sub": 0.6,
+		"similarity_sub": 0.3,
 		"temperature": 0.2,
-		"contrastive_weight": 0.01
+		"contrastive_weight": 0.2
 	},
 	"bace": {
 		"data_name": "bace",
@@ -45,7 +45,7 @@
 		"hid_dim": 300,
 		"similarity_sub": 0.3,
 		"temperature": 0.2,
-		"contrastive_weight": 0.1
+		"contrastive_weight": 0.2
 	},
 	"hiv": {
 		"data_name": "hiv",
@@ -67,9 +67,9 @@
 		"pharm_dim": 194,
 		"reac_dim": 34,
 		"hid_dim": 300,
-		"similarity_sub": 0.1,
-		"temperature": 0.1,
-		"contrastive_weight": 0.001
+		"similarity_sub": 0.3,
+		"temperature": 0.2,
+		"contrastive_weight": 0.2
 	},
 	"clintox": {
 		"data_name": "clintox",
@@ -91,9 +91,9 @@
 		"pharm_dim": 194,
 		"reac_dim": 34,
 		"hid_dim": 300,
-		"similarity_sub": 0.4,
-		"temperature": 0.1,
-		"contrastive_weight": 0.1
+		"similarity_sub": 0.3,
+		"temperature": 0.2,
+		"contrastive_weight": 0.2
 	},
 	"sider": {
 		"data_name": "sider",
@@ -115,9 +115,9 @@
 		"pharm_dim": 194,
 		"reac_dim": 34,
 		"hid_dim": 300,
-		"similarity_sub": 0.1,
+		"similarity_sub": 0.3,
 		"temperature": 0.2,
-		"contrastive_weight": 0.01
+		"contrastive_weight": 0.2
 	},
 	"toxcast": {
 		"data_name": "toxcast",
@@ -139,34 +139,11 @@
 		"pharm_dim": 194,
 		"reac_dim": 34,
 		"hid_dim": 300,
-		"similarity_sub": 0.1,
-		"temperature": 0.1,
-		"contrastive_weight": 0.1
+		"similarity_sub": 0.3,
+		"temperature": 0.2,
+		"contrastive_weight": 0.2
 	},
-	"muv": {
-		"data_name": "muv",
-		"data_path": "./../../../Datasets/muv",
-		"task": "classification",
-		"num_task": 17,
-		"loss_fn": "bce",
-		"metric_fn": "auc",
-		"depth": 3,
-		"batch_size": 64,
-		"warmup": 2,
-		"init_lr": 0.0001,
-		"max_lr": 0.001,
-		"final_lr": 1e-05,
-		"device": "cuda:0",
-		"act": "ReLU",
-		"atom_dim": 42,
-		"bond_dim": 14,
-		"pharm_dim": 194,
-		"reac_dim": 34,
-		"hid_dim": 300,
-		"similarity_sub": 0.4,
-		"temperature": 0.1,
-		"contrastive_weight": 0.1
-	},
+
 	"tox21": {
 		"data_name": "tox21",
 		"data_path": "./../../../Datasets/tox21",
@@ -187,9 +164,9 @@
 		"pharm_dim": 194,
 		"reac_dim": 34,
 		"hid_dim": 300,
-		"similarity_sub": 0.4,
-		"temperature": 0.1,
-		"contrastive_weight": 0.1
+		"similarity_sub": 0.3,
+		"temperature": 0.2,
+		"contrastive_weight": 0.2
 	},
 	"freesolv": {
 		"data_name": "freesolv",
@@ -211,9 +188,9 @@
 		"pharm_dim": 194,
 		"reac_dim": 34,
 		"hid_dim": 300,
-		"similarity_sub": 0,
-		"temperature": 0.3,
-		"contrastive_weight": 0.01
+		"similarity_sub": 0.3,
+		"temperature": 0.2,
+		"contrastive_weight": 0.2
 	},
 	"lipophilicity": {
 		"data_name": "lipophilicity",
@@ -235,9 +212,9 @@
 		"pharm_dim": 194,
 		"reac_dim": 34,
 		"hid_dim": 300,
-		"similarity_sub": 0.6,
-		"temperature": 0.1,
-		"contrastive_weight": 0.1
+		"similarity_sub": 0.3,
+		"temperature": 0.2,
+		"contrastive_weight": 0.2
 	},
 	"esol": {
 		"data_name": "esol",
@@ -259,9 +236,9 @@
 		"pharm_dim": 194,
 		"reac_dim": 34,
 		"hid_dim": 300,
-		"similarity_sub": 0.6,
+		"similarity_sub": 0.3,
 		"temperature": 0.2,
-		"contrastive_weight": 0.1
+		"contrastive_weight": 0.2
 	},
 	"train": {
 		"loss_fn": "bce",

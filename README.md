@@ -9,7 +9,7 @@ As shown in Figure, PyrMol consists of three core components. First, we construc
 
 
 <div align=center>
-<img src="./PyrMol3.jpg" alt="TOC" align=center />
+<img src="./PyrMol.jpg" alt="TOC" align=center />
 </div>
 
 ## Preparation

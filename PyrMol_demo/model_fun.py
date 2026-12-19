@@ -196,7 +196,7 @@ class CommonFeatureExtractor(nn.Module):
             if not common_features:
                 sample_common = torch.mean(sample_fps, dim=0)
             else:
-                pair_weights = torch.tensor(pair_weights, device=brics.device)
+                pair_weights = torch.stack(pair_weights)
                 pair_weights = F.softmax(pair_weights, dim=0)
                 common_features = torch.stack(common_features)
                 sample_common = torch.sum(common_features * pair_weights.unsqueeze(1), dim=0)

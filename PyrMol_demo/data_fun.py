@@ -582,7 +582,7 @@ class MolGraphSet_our(Dataset):
             smiles = row['smiles']
             label = row[target].values.astype(float)
             try:
-                mol = Chem.MolFromSmiles(smiles)
+                mol = Chem.MolFromSmiles(Chem.MolToSmiles(m)) if (m := Chem.MolFromSmiles(smiles)) else None
                 atom_num = mol.GetNumAtoms()
                 if mol != None:
                     if atom_num >= 3:
@@ -1620,11 +1620,7 @@ class MolGraphSet_our_Multisub(Dataset):
             smiles = row['smiles']
             label = row[target].values.astype(float)
             try:
-                # if "." in smiles:
-                #     mol = get_main_mol(smiles)
-                # else:
-                #     mol = Chem.MolFromSmiles(smiles)
-                mol = Chem.MolFromSmiles(smiles)
+                mol = Chem.MolFromSmiles(Chem.MolToSmiles(m)) if (m := Chem.MolFromSmiles(smiles)) else None
                 atom_num = mol.GetNumAtoms()
                 if mol != None:
                     if atom_num >= 3:

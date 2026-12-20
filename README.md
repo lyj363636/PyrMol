@@ -46,10 +46,13 @@ conda env create -f environment.yml
 ## Data
 <p align="justify">
 
-To ensure a fair and robust comparison, we have conducted 25 repeated experiments with scaffold splitting using different random seeds. All benchmark datasets have been split as training, validation, and test sets with a ratio of 0.8/0.1/0.1.
+To ensure a fair and robust comparison across benchmark datasets, we conduct 25 repeated splits using distinct random seeds, partitioning every dataset into training, validation, and test sets with a ratio of 0.8/0.1/0.1:
 
-We select ten benchmark molecular datasets for experiments including BACE, Blood-brain barrier permeability(BBBP), HIV, ClinTox, Tox21, SIDER, and Toxcast for classification tasks, and ESOL, Freesolv, and Lipophilicity for regression tasks. These data are saved in folder "Datasets_demo.zip".
- 
+- **Random scaffold splitting (8 datasets):** Applied to single-task classification (**BBBP**, **BACE**, and **HIV**), regression (**ESOL**, **FreeSolv**, and **Lipophilicity**), and compact multi-task benchmarks (**ClinTox** and **SIDER**) to evaluate out-of-distribution generalization with strict structural separation between splits.
+- **Repeated random splitting (2 datasets):** Applied to the large-scale, sparse multi-task toxicology benchmarks (**Tox21** and **ToxCast**), following MoleculeNet recommendations to avoid single-class or empty test assays under strict scaffold partitioning.
+
+We evaluate ten benchmark molecular datasets in total: **BACE**, **BBBP** (Blood-Brain Barrier Permeability), **HIV**, **ClinTox**, **Tox21**, **SIDER**, and **ToxCast** for classification tasks, and **ESOL**, **FreeSolv**, and **Lipophilicity** for regression tasks. All datasets and corresponding splits are stored in `Datasets_demo.zip`.
+
 </p>
 
 Firstly,
@@ -67,7 +70,7 @@ python data_slit.py
 
 For multiple task datasets, like "clintox","sider","tox21","toxcast", use "multitask_data_slit.py" code to generate data.
 ```sh
-python multitask_data_slit.py
+python multitask_data_split.py
 ```
 
 And we put data demo files "bace" folder in "Datasets_demo", which are data with random scaffold splitting using different random seeds.
@@ -85,5 +88,5 @@ python main_train.py
 
 ## Models
 You can save Model in your file path.
-We have uploaded all the data files and checkpoints to [Zenodo](https://zenodo.org/records/18336615). And we provide our model demo in "PyrMol/PyrMol_demo/Version3_MultiSub_Contrastive/bace" folder. You can download models in this folder and put them in same path.
+
 

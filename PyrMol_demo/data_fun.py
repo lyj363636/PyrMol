@@ -1711,15 +1711,13 @@ class MolGraphSet_our_Multisub(Dataset):
             elif node_type == 'f':
                 """构建官能团图"""
                 cliques, f_edges, cliques_func, cliques_ring = self.getFunctionalGraph(mol)
-                f_set = set()
                 for r in f_edges:
                     edges[self.edge_types["f"]].append([r[0], r[1]])
-                    f_set.add(r[0])
-                    f_set.add(r[1])
                 for f_index, b_list in enumerate(cliques):
                     for b in b_list:
                         edges[self.edge_types["af"]].append([b, f_index])
-                for f in f_set:
+                # Connect all functional group nodes to the molecular node
+                for f in range(len(cliques)):
                     edges[self.edge_types["fm"]].append([f, 0])
 
                 """生成官能团节点和边特征"""
@@ -1741,22 +1739,22 @@ class MolGraphSet_our_Multisub(Dataset):
             elif node_type == 'p':
                 """构建药效团图"""
                 cliques, p_edges, cliques_prop = self.getPharmacophoreGraph(mol)
-                p_set = set()
+            
                 for r in p_edges:
                     edges[self.edge_types["p"]].append([r[0], r[1]])
-                    p_set.add(r[0])
-                    p_set.add(r[1])
+            
                 atoms_num = mol.GetNumAtoms()
                 cliques_ = [item for sublist in cliques for item in sublist]
                 if max(cliques_) != (atoms_num - 1) or min(cliques_) != 0:
                     print(atoms_num, cliques)
-
+            
                 for p_index, b_list in enumerate(cliques):
                     for b in b_list:
                         edges[self.edge_types["ap"]].append([b, p_index])
-                for p in p_set:
+            
+                # Connect all pharmacophore nodes to the molecular node
+                for p in range(len(cliques)):
                     edges[self.edge_types["pm"]].append([p, 0])
-
                 clique_size, clique_index, clique_attr, cliqueedge_index, cliqueedge_attr = self.mol_to_Pharmacophore_graph(
                     mol, cliques, p_edges, cliques_prop)
                 n_feature = np.zeros((len(clique_attr), 300 + 6))

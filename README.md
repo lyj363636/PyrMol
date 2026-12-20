@@ -86,7 +86,5 @@ Run the code in PyrMol_demo:
 python main_train.py
 ```
 
-## Models
-You can save Model in your file path.
 
 

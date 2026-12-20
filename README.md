@@ -46,12 +46,7 @@ conda env create -f environment.yml
 ## Data
 <p align="justify">
 
-To ensure a fair and robust comparison across benchmark datasets, we conduct 25 repeated splits using distinct random seeds, partitioning every dataset into training, validation, and test sets with a ratio of 0.8/0.1/0.1:
-
-- **Random scaffold splitting (8 datasets):** Applied to single-task classification (**BBBP**, **BACE**, and **HIV**), regression (**ESOL**, **FreeSolv**, and **Lipophilicity**), and compact multi-task benchmarks (**ClinTox** and **SIDER**) to evaluate out-of-distribution generalization with strict structural separation between splits.
-- **Repeated random splitting (2 datasets):** Applied to the large-scale, sparse multi-task toxicology benchmarks (**Tox21** and **ToxCast**), following MoleculeNet recommendations to avoid single-class or empty test assays under strict scaffold partitioning.
-
-We evaluate ten benchmark molecular datasets in total: **BACE**, **BBBP** (Blood-Brain Barrier Permeability), **HIV**, **ClinTox**, **Tox21**, **SIDER**, and **ToxCast** for classification tasks, and **ESOL**, **FreeSolv**, and **Lipophilicity** for regression tasks. All datasets and corresponding splits are stored in `Datasets_demo.zip`.
+To ensure a fair and robust comparison across ten benchmark molecular datasets—including BACE, BBBP (Blood-Brain Barrier Permeability), HIV, ClinTox, Tox21, SIDER, and ToxCast for classification, and ESOL, FreeSolv, and Lipophilicity for regression—we conduct 25 repeated splits using distinct random seeds with a 0.8/0.1/0.1 train/validation/test ratio. We apply random scaffold splitting to single-task classification (BBBP, BACE, and HIV), regression (ESOL, FreeSolv, and Lipophilicity), and compact multi-task benchmarks (ClinTox and SIDER), and random splitting to the large-scale, sparse multi-task toxicology benchmarks (Tox21 and ToxCast) to avoid single-class or empty test assays. All datasets and corresponding splits are stored in `Datasets_demo.zip`.
 
 </p>
 

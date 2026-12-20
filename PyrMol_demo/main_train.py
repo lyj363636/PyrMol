@@ -17,7 +17,7 @@ from schedular import NoamLR
 from utils import get_func,remove_nan_label,scaffold_split,fix_train_random_seed
 
 
-def evaluate_sesstion(dataloader, model, device, metric_fn, metric_dtype, task,save_results=True):
+def evaluate_sesstion(dataloader, model, device, metric_fn, metric_dtype, task, save_results=True, seed=None):
     model.eval()
     all_smiles = []
     all_preds, all_labels = [], []
@@ -39,7 +39,28 @@ def evaluate_sesstion(dataloader, model, device, metric_fn, metric_dtype, task,s
     all_labels = torch.cat(all_labels, dim=0)
 
     num_task = all_preds.size(1)
-    if num_task > 1:
+    if num_task > 1 and task == 'classification':
+        if all_labels.shape != all_preds.shape:
+            raise ValueError("Prediction and label shapes differ")
+        task_auc = np.zeros(num_task, dtype=float)
+        valid_tasks = 0
+        for i in range(num_task):
+            pred, truth = remove_nan_label(all_preds[:, i], all_labels[:, i])
+            if not torch.all((truth == 0) | (truth == 1)):
+                raise ValueError(f"Non-binary labels in task {i}")
+            if not torch.isfinite(pred).all():
+                raise ValueError(f"Non-finite predictions in task {i}")
+            if not ((truth == 0).any() and (truth == 1).any()):
+                continue  # Missing or single-class task keeps its zero contribution.
+            task_auc[i] = metric_fn(pred, truth)
+            if not np.isfinite(task_auc[i]):
+                raise ValueError(f"Non-finite AUC in task {i}")
+            valid_tasks += 1
+        metric = float(task_auc.sum() / num_task)
+        if save_results:
+            print(f"seed={seed} test valid_tasks={valid_tasks}/{num_task} "
+                  f"invalid_tasks={num_task - valid_tasks} AUC_all={metric:.6f}")
+    elif num_task > 1:
         metric = 0
         for i in range(num_task):
             metric_i = metric_fn(*remove_nan_label(all_preds[:, i], all_labels[:, i]))
@@ -216,12 +237,12 @@ def train_sesstion(config,model_name,contrastive_weight = 0.2,seeds=[0,1,2,3,4,1
                 if patience == 20:
                     break
             model.load_state_dict(torch.load(os.path.join(save_path, f'model{seed}.pt')))
-            results_df,test_metric = evaluate_sesstion(testloader,model,device,metric_fn,metric_dtype,config['task'])
+            results_df,test_metric = evaluate_sesstion(testloader,model,device,metric_fn,metric_dtype,config['task'], seed=seed)
             print(
                 f'best epoch {best_epoch} for seed {seed}, val {config["metric_fn"]}:{best}, test: {test_metric}')
         else:
             model.load_state_dict(torch.load(os.path.join(save_path,f'model{seed}.pt')))
-            results_df,test_metric = evaluate_sesstion(testloader, model, device, metric_fn, metric_dtype, config['task'])
+            results_df,test_metric = evaluate_sesstion(testloader, model, device, metric_fn, metric_dtype, config['task'], seed=seed)
         results_df.to_csv(f"{save_path}/model{seed}_output.csv", index=False)
 
         '''# evaluate on testset
